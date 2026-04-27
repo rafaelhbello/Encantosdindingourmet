@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://sdk.mercadopago.com https://www.mercadopago.com.br; img-src 'self' data: https:; script-src 'self' 'unsafe-inline' https://sdk.mercadopago.com;">
+<meta name="description" content="Encantos DinDin Gourmet - Dindin artesanal gourmet com os melhores sabores. Peça agora!">
+<meta name="theme-color" content="#FF6B9D">
+<title>Encantos DinDin Gourmet 🍭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #FF6B9D;
+    --pink-light: #FFB3D0;
+    --pink-dark: #E84C8B;
+    --sky: #5BC8F5;
+    --sky-dark: #2BAAD4;
+    --yellow: #FFD93D;
+    --yellow-dark: #FFBA00;
+    --white: #FFFFFF;
+    --cream: #FFF8FC;
+    --text-dark: #2D1B33;
+    --text-mid: #6B4C7A;
+    --shadow: rgba(255,107,157,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING ELEMENTS ===== */
+  .floaties {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floaty {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatUp 8s infinite linear;
+    opacity: 0.15;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--pink-light);
+    padding: 12px 0;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: var(--pink-dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo span { font-size: 1.6rem; }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-mid);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 2px;
+    background: var(--pink);
+    transition: width 0.3s;
+    border-radius: 2px;
+  }
+  .nav-links a:hover { color: var(--pink-dark); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white !important;
+    padding: 8px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--shadow) !important;
+  }
+  .nav-cta::after { display: none !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    background: linear-gradient(160deg, #FFF0F7 0%, #E8F7FF 50%, #FFF8E7 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--pink-light) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, #CCF0FF 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--text-dark);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+    letter-spacing: 0.5px;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--pink-dark), var(--sky-dark), var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(255,107,157,0.2));
+  }
+  .hero-sub {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--text-mid);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 20px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px var(--shadow);
+  }
+  .btn-secondary {
+    background: white;
+    color: var(--pink-dark);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border: 2.5px solid var(--pink);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    background: var(--pink-light);
+    transform: translateY(-3px);
+  }
+  .hero-image-showcase {
+    margin-top: 50px;
+    position: relative;
+    display: inline-block;
+  }
+  .hero-img-wrap {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid white;
+    box-shadow: 0 20px 60px rgba(255,107,157,0.35);
+    margin: 0 auto;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .hero-stars {
+    position: absolute;
+    top: -20px; right: -20px;
+    background: var(--yellow);
+    color: var(--text-dark);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    border-radius: 50px;
+    box-shadow: 0 4px 14px rgba(255,217,61,0.5);
+    white-space: nowrap;
+  }
+
+  /* ===== SECTION ===== */
+  section { position: relative; z-index: 1; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+  .section-title h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--pink-dark);
+    margin-bottom: 12px;
+  }
+  .section-title p {
+    color: var(--text-mid);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .section-divider {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--sky));
+    border-radius: 4px;
+    margin: 14px auto 0;
+  }
+
+  /* ===== WHY SECTION ===== */
+  .why-section {
+    padding: 80px 24px;
+    background: white;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .why-card {
+    text-align: center;
+    padding: 32px 20px;
+    border-radius: 24px;
+    background: var(--cream);
+    border: 2px solid var(--pink-light);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .why-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--shadow);
+  }
+  .why-icon {
+    font-size: 3rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .why-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--pink-dark);
+    margin-bottom: 8px;
+  }
+  .why-card p {
+    color: var(--text-mid);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* ===== MENU ===== */
+  .menu-section {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, #FFF0F7, #E8F7FF);
+  }
+  .menu-categories {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .cat-btn {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 2.5px solid var(--pink);
+    background: white;
+    color: var(--pink-dark);
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .cat-btn.active, .cat-btn:hover {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .menu-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px var(--shadow);
+    border-color: var(--pink-light);
+  }
+  .menu-card-img {
+    height: 180px;
+    background: linear-gradient(135deg, var(--pink-light), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card-img.has-photo { padding: 0; }
+  .menu-card-img.has-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .badge-cat {
+    position: absolute;
+    top: 12px; right: 12px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    z-index: 2;
+  }
+  .badge-classico {
+    background: var(--sky);
+    color: white;
+  }
+  .badge-premium {
+    background: var(--yellow);
+    color: var(--text-dark);
+  }
+  .menu-card-body {
+    padding: 20px;
+  }
+  .menu-card-body h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .menu-card-body p {
+    color: var(--text-mid);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .price {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--pink-dark);
+  }
+  .price small {
+    font-size: 0.75rem;
+    color: var(--text-mid);
+    font-weight: 600;
+  }
+  .add-btn {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border: none;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px var(--shadow);
+  }
+  .add-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 20px var(--shadow);
+  }
+
+  /* ===== CART ===== */
+  .cart-fab {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border: none;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px var(--shadow);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+  .cart-fab:hover { transform: scale(1.1); }
+  .cart-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--yellow);
+    color: var(--text-dark);
+    font-size: 0.7rem;
+    font-weight: 900;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,27,51,0.55);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 36px;
+    width: 100%;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--cream);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-mid);
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--pink-light); }
+  .modal h2 {
+    font-family: 'Pacifico', cursive;
+    color: var(--pink-dark);
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+  }
+  .modal-sub {
+    color: var(--text-mid);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+  .cart-items { margin-bottom: 20px; }
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1.5px solid var(--pink-light);
+  }
+  .cart-item-info h4 {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+  }
+  .cart-item-info span {
+    font-size: 0.8rem;
+    color: var(--text-mid);
+    font-weight: 600;
+  }
+  .cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    background: white;
+    color: var(--pink-dark);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .qty-btn:hover { background: var(--pink); color: white; }
+  .qty-num { font-weight: 800; min-width: 20px; text-align: center; }
+  .cart-item-price { font-weight: 900; color: var(--pink-dark); }
+  .cart-empty {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-mid);
+    font-weight: 600;
+  }
+  .cart-empty .emj { font-size: 3rem; display: block; margin-bottom: 10px; }
+  .cart-total {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border: 2px solid var(--pink-light);
+  }
+  .cart-total span { font-weight: 700; color: var(--text-mid); }
+  .cart-total strong { font-size: 1.4rem; font-weight: 900; color: var(--pink-dark); }
+
+  /* ===== CHECKOUT FORM ===== */
+  .checkout-form { display: none; }
+  .checkout-form.show { display: block; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    margin-bottom: 6px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--pink-light);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--pink);
+    background: white;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mp-section {
+    background: linear-gradient(135deg, #009EE3, #007DC3);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: white;
+    text-align: center;
+  }
+  .mp-logo { font-size: 2rem; margin-bottom: 8px; }
+  .mp-section h4 { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+  .mp-section p { font-size: 0.82rem; opacity: 0.9; font-weight: 600; }
+  .mp-methods {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .mp-method {
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+  .security-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: #F0FFF4;
+    border: 1.5px solid #68D391;
+    border-radius: 50px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #276749;
+  }
+  .pix-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #00B894, #00897B);
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 16px rgba(0,184,148,0.35);
+  }
+  .pix-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,184,148,0.4); }
+  .card-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px var(--shadow);
+  }
+  .card-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--shadow); }
+
+  /* ===== SUCCESS SCREEN ===== */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    font-size: 5rem;
+    margin-bottom: 16px;
+    animation: bounce 0.6s ease;
+  }
+  @keyframes bounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+  .success-screen h3 {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: var(--pink-dark);
+    margin-bottom: 10px;
+  }
+  .success-screen p { color: var(--text-mid); font-weight: 600; font-size: 0.95rem; line-height: 1.6; }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-section {
+    padding: 80px 24px;
+    background: white;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 28px;
+    border: 2px solid var(--pink-light);
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Pacifico', cursive;
+    font-size: 5rem;
+    color: var(--pink-light);
+    position: absolute;
+    top: 0; left: 20px;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .testimonial-stars { color: var(--yellow-dark); font-size: 1rem; margin-bottom: 12px; }
+  .testimonial-text {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .author-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--sky));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .author-info h4 { font-weight: 800; font-size: 0.9rem; color: var(--text-dark); }
+  .author-info span { font-size: 0.8rem; color: var(--text-mid); font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text-dark);
+    color: white;
+    padding: 50px 24px 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.8rem;
+    color: var(--pink);
+    margin-bottom: 10px;
+  }
+  .footer-tagline {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--pink); }
+  .footer-copy {
+    color: rgba(255,255,255,0.4);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    margin-top: 10px;
+  }
+  .footer-social {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .social-link {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .social-link:hover { background: var(--pink); transform: translateY(-3px); }
+
+  /* ===== WHATSAPP BTN ===== */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 106px; right: 30px;
+    background: #25D366;
+    color: white;
+    border: none;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .modal { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="floaties" aria-hidden="true">
+  <span class="floaty" style="left:5%;animation-delay:0s;animation-duration:9s">🍭</span>
+  <span class="floaty" style="left:20%;animation-delay:2s;animation-duration:7s">🌸</span>
+  <span class="floaty" style="left:40%;animation-delay:4s;animation-duration:10s">✨</span>
+  <span class="floaty" style="left:60%;animation-delay:1s;animation-duration:8s">🍓</span>
+  <span class="floaty" style="left:75%;animation-delay:3s;animation-duration:9s">🌟</span>
+  <span class="floaty" style="left:90%;animation-delay:5s;animation-duration:7s">🍋</span>
+  <span class="floaty" style="left:30%;animation-delay:6s;animation-duration:11s">💕</span>
+  <span class="floaty" style="left:55%;animation-delay:7s;animation-duration:8s">🍫</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span>🍭</span> Encantos DinDin</a>
+    <ul class="nav-links">
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#depoimentos">Avaliações</a></li>
+      <li><a href="#" class="nav-cta" onclick="openCart()">🛒 Meu Pedido</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Artesanal • Gourmet • Irresistível</div>
+    <h1>Encantos<br>DinDin<br>Gourmet</h1>
+    <p class="hero-sub">Dindin artesanal feito com amor e os melhores ingredientes. Sabores únicos que encantam cada mordida! 💕</p>
+    <div class="hero-btns">
+      <a href="#cardapio" class="btn-primary">🍭 Ver Cardápio</a>
+      <a href="https://wa.me/5586999999999?text=Olá!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido!" class="btn-secondary" target="_blank">📱 Pedir pelo WhatsApp</a>
+    </div>
+    <div class="hero-image-showcase">
+      <div class="hero-img-wrap">
+        <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFB3D0'/><stop offset='1' stop-color='%235BC8F5'/></linearGradient></defs><rect width='260' height='260' fill='url(%23g)'/><text x='130' y='145' font-size='90' text-anchor='middle'>🍭</text></svg>" alt="DinDin Gourmet">
+      </div>
+      <div class="hero-stars">⭐ 4.9 • +500 vendidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE NOS? -->
+<section class="why-section" id="sobre">
+  <div class="section-title">
+    <h2>Por que nos escolher?</h2>
+    <p>Qualidade e carinho em cada detalhe</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <span class="why-icon">🫶</span>
+      <h3>Feito com Amor</h3>
+      <p>Cada dindin é preparado artesanalmente com ingredientes selecionados</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">✨</span>
+      <h3>Sabores Únicos</h3>
+      <p>Combinações gourmet que você não encontra em nenhum outro lugar</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🚀</span>
+      <h3>Entrega Rápida</h3>
+      <p>Receba seus doces fresquinhos direto na sua porta com agilidade</p>
+    </div>
+    <div class="why-card">
+      <span class="why-icon">🔒</span>
+      <h3>Pagamento Seguro</h3>
+      <p>Compre com tranquilidade via Pix ou cartão pelo Mercado Pago</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARDÁPIO -->
+<section class="menu-section" id="cardapio">
+  <div class="section-title">
+    <h2>Nosso Cardápio</h2>
+    <p>Escolha seus sabores favoritos e monte seu pedido</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="menu-categories">
+    <button class="cat-btn active" onclick="filterMenu('todos', this)">Todos</button>
+    <button class="cat-btn" onclick="filterMenu('classico', this)">Clássicos R$7</button>
+    <button class="cat-btn" onclick="filterMenu('premium', this)">Premium R$8</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <!-- Cards -->
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="testimonials-section" id="depoimentos">
+  <div class="section-title">
+    <h2>O que dizem nossas clientes</h2>
+    <p>Amor em cada comentário 💕</p>
+    <div class="section-divider"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">O dindin de Ninho com Nutella é simplesmente incrível! Comprei pra uma festa e acabou em minutos. Todo mundo adorou!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩</div>
+        <div class="author-info"><h4>Mariana S.</h4><span>Teresina, PI</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">Melhor dindin que já comi na vida! O de Brigadeiro é viciante. Já fiz 3 pedidos esse mês! 😍</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🦱</div>
+        <div class="author-info"><h4>Fernanda L.</h4><span>Teresina, PI</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+      <p class="testimonial-text">Atendimento maravilhoso, entrega super rápida e o produto é de altíssima qualidade. Recomendo demais!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🧑</div>
+        <div class="author-info"><h4>Carlos A.</h4><span>Teresina, PI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🍭 Encantos DinDin Gourmet</div>
+  <p class="footer-tagline">Adoçando sua vida com sabores especiais</p>
+  <div class="footer-social">
+    <a href="#" class="social-link">📸</a>
+    <a href="https://wa.me/5586999999999" class="social-link" target="_blank">💬</a>
+    <a href="#" class="social-link">🎵</a>
+  </div>
+  <div class="footer-links">
+    <a href="#cardapio">Cardápio</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#depoimentos">Avaliações</a>
+    <a href="https://wa.me/5586999999999" target="_blank">Contato</a>
+  </div>
+  <div class="footer-copy">
+    © 2025 Encantos DinDin Gourmet. Todos os direitos reservados.<br>
+    <small>Pagamentos processados com segurança pelo Mercado Pago 🔒</small>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/5586999999999?text=Olá!%20Quero%20fazer%20um%20pedido%20de%20DinDin%20Gourmet!" target="_blank" class="whatsapp-btn" title="Falar no WhatsApp">💬</a>
+
+<!-- Cart FAB -->
+<button class="cart-fab" onclick="openCart()" title="Ver carrinho">
+  🛒
+  <span class="cart-badge" id="cartBadge">0</span>
+</button>
+
+<!-- MODAL CARRINHO -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCart()">✕</button>
+
+    <div id="cartView">
+      <h2>Meu Pedido 🛒</h2>
+      <p class="modal-sub">Confira os itens selecionados</p>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-total" id="cartTotal" style="display:none">
+        <span>Total do pedido</span>
+        <strong id="totalValue">R$ 0,00</strong>
+      </div>
+      <div class="security-badges">
+        <span class="sec-badge">🔒 SSL Seguro</span>
+        <span class="sec-badge">✅ Dados Protegidos</span>
+        <span class="sec-badge">🛡️ Anti-fraude</span>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="goToCheckout()" id="checkoutBtn">Fazer Pedido 💕</button>
+    </div>
+
+    <div class="checkout-form" id="checkoutForm">
+      <h2>Finalizar Pedido</h2>
+      <p class="modal-sub">Preencha seus dados para entrega</p>
+      <div class="form-group">
+        <label>Nome completo *</label>
+        <input type="text" id="clientName" placeholder="Seu nome" required autocomplete="name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp *</label>
+          <input type="tel" id="clientPhone" placeholder="(86) 9 0000-0000" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label>CEP *</label>
+          <input type="text" id="clientCep" placeholder="00000-000" maxlength="9">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Endereço completo *</label>
+        <input type="text" id="clientAddr" placeholder="Rua, número, bairro" required autocomplete="street-address">
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea id="clientObs" rows="2" placeholder="Algum pedido especial? Quantidade de gelo?"></textarea>
+      </div>
+
+      <div class="mp-section">
+        <div class="mp-logo">💳</div>
+        <h4>Pagamento via Mercado Pago</h4>
+        <p>Plataforma 100% segura com criptografia SSL</p>
+        <div class="mp-methods">
+          <span class="mp-method">💚 Pix</span>
+          <span class="mp-method">💳 Crédito</span>
+          <span class="mp-method">💳 Débito</span>
+          <span class="mp-method">📱 App</span>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span>Total a pagar</span>
+        <strong id="totalValue2">R$ 0,00</strong>
+      </div>
+
+      <button class="pix-btn" onclick="processPayment('pix')">💚 Pagar com Pix (mais rápido!)</button>
+      <button class="card-btn" onclick="processPayment('card')">💳 Pagar com Cartão</button>
+      <button onclick="backToCart()" style="width:100%;background:none;border:none;color:var(--text-mid);font-weight:700;cursor:pointer;margin-top:10px;font-family:'Nunito',sans-serif;font-size:0.9rem">← Voltar ao carrinho</button>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <h3>Pedido Enviado!</h3>
+      <p>Seu pedido foi recebido com sucesso!<br>Em breve entraremos em contato pelo WhatsApp para confirmar a entrega. 💕</p>
+      <br>
+      <button class="btn-primary" style="width:100%;justify-content:center" onclick="closeAndReset()">Fazer outro pedido 🍭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== PRODUCTS DATA =====
+const products = [
+  { id:1, name:"Mousse de Maracujá", desc:"Refrescante e cremoso, sabor tropical irresistível", price:7, category:"classico", emoji:"🍊", badge:"Clássico" },
+  { id:2, name:"Coco", desc:"Sabor suave e cremoso de coco com toque especial", price:7, category:"classico", emoji:"🥥", badge:"Clássico" },
+  { id:3, name:"Delícia de Abacaxi", desc:"Doce e ácido na medida certa, sabor tropical", price:7, category:"classico", emoji:"🍍", badge:"Clássico" },
+  { id:4, name:"Ninho com Oreo", desc:"A combinação perfeita de leite Ninho e biscoito Oreo", price:7, category:"classico", emoji:"🍪", badge:"Clássico" },
+  { id:5, name:"Brigadeiro", desc:"O clássico brasileiro em formato gourmet", price:7, category:"classico", emoji:"🍫", badge:"Clássico", featured:true },
+  { id:6, name:"Ninho com Nutella", desc:"Leite Ninho cremoso com recheio de Nutella premium", price:8, category:"premium", emoji:"🌰", badge:"Premium" },
+  { id:7, name:"Ninho c/ Geleia de Morango", desc:"Combinação irresistível de ninho e geleia artesanal", price:8, category:"premium", emoji:"🍓", badge:"Premium" },
+  { id:8, name:"Prestígio", desc:"Coco com chocolate, inspirado no clássico bombom", price:8, category:"premium", emoji:"🍬", badge:"Premium" },
+  { id:9, name:"Kit Kat", desc:"Crocância do Kit Kat em formato dindin gourmet", price:8, category:"premium", emoji:"🍫", badge:"Premium" },
+  { id:10, name:"Tortinha de Limão", desc:"Azedinho na medida, inspirado na tortinha clássica", price:8, category:"premium", emoji:"🍋", badge:"Premium" },
+  { id:11, name:"Sensação", desc:"Uma explosão de sabores únicos que vão te surpreender", price:8, category:"premium", emoji:"✨", badge:"Premium" },
+  { id:12, name:"Pudim", desc:"O sabor do pudim caseiro em formato gelado artesanal", price:8, category:"premium", emoji:"🍮", badge:"Premium" },
+];
+
+let cart = [];
+let currentFilter = 'todos';
+
+function renderMenu(filter) {
+  const grid = document.getElementById('menuGrid');
+  const filtered = filter === 'todos' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="menu-card" data-cat="${p.category}" style="animation: slideUp 0.4s ease both">
+      <div class="menu-card-img">
+        <span>${p.emoji}</span>
+        <span class="badge-cat ${p.category === 'premium' ? 'badge-premium' : 'badge-classico'}">${p.badge}</span>
+      </div>
+      <div class="menu-card-body">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="menu-card-footer">
+          <div class="price">R$ ${p.price.toFixed(2).replace('.',',')} <small>/un</small></div>
+          <button class="add-btn" onclick="addToCart(${p.id})" title="Adicionar ao pedido">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMenu(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(filter);
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(i => i.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty: 1});
+  updateCartBadge();
+  showAddedFeedback(id);
+}
+
+function showAddedFeedback(id) {
+  const btn = event.target;
+  btn.style.background = 'linear-gradient(135deg, #00b894, #00897B)';
+  btn.innerHTML = '✓';
+  setTimeout(() => {
+    btn.style.background = '';
+    btn.innerHTML = '+';
+  }, 800);
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function getCartTotal() {
+  return cart.reduce((s, i) => s + i.price * i.qty, 0);
+}
+
+function formatMoney(v) {
+  return 'R$ ' + v.toFixed(2).replace('.', ',');
+}
+
+function openCart() {
+  document.getElementById('cartModal').classList.add('open');
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('open');
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const totalEl = document.getElementById('cartTotal');
+  const totalVal = document.getElementById('totalValue');
+  if (cart.length === 0) {
+    container.innerHTML = '<div class="cart-empty"><span class="emj">🛒</span>Seu carrinho está vazio.<br>Escolha seus sabores favoritos!</div>';
+    totalEl.style.display = 'none';
+  } else {
+    container.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h4>${i.emoji} ${i.name}</h4>
+          <span>${i.badge} • ${formatMoney(i.price)} un</span>
+        </div>
+        <div class="cart-item-actions">
+          <button class="qty-btn" onclick="changeQty(${i.id}, -1)">−</button>
+          <span class="qty-num">${i.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+          <span class="cart-item-price">${formatMoney(i.price * i.qty)}</span>
+        </div>
+      </div>
+    `).join('');
+    totalEl.style.display = 'flex';
+    totalVal.textContent = formatMoney(getCartTotal());
+  }
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCartBadge();
+  renderCartItems();
+}
+
+function goToCheckout() {
+  if (cart.length === 0) {
+    alert('Adicione itens ao carrinho primeiro! 🍭');
+    return;
+  }
+  document.getElementById('cartView').style.display = 'none';
+  document.getElementById('checkoutForm').classList.add('show');
+  document.getElementById('totalValue2').textContent = formatMoney(getCartTotal());
+}
+
+function backToCart() {
+  document.getElementById('cartView').style.display = 'block';
+  document.getElementById('checkoutForm').classList.remove('show');
+}
+
+function validateForm() {
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const addr = document.getElementById('clientAddr').value.trim();
+  if (!name || !phone || !addr) {
+    alert('Por favor, preencha todos os campos obrigatórios (*)');
+    return false;
+  }
+  return true;
+}
+
+function processPayment(method) {
+  if (!validateForm()) return;
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const addr = document.getElementById('clientAddr').value.trim();
+  const obs = document.getElementById('clientObs').value.trim();
+  const total = getCartTotal();
+  const items = cart.map(i => `${i.qty}x ${i.name}`).join(', ');
+
+  // Build WhatsApp message
+  const msg = encodeURIComponent(
+    `🍭 *Novo Pedido - Encantos DinDin Gourmet*\n\n` +
+    `👤 *Nome:* ${name}\n📱 *WhatsApp:* ${phone}\n📍 *Endereço:* ${addr}\n\n` +
+    `🛒 *Itens:*\n${cart.map(i => `• ${i.qty}x ${i.emoji} ${i.name} - ${formatMoney(i.price * i.qty)}`).join('\n')}\n\n` +
+    `💰 *Total: ${formatMoney(total)}*\n💳 *Pagamento:* ${method === 'pix' ? 'Pix' : 'Cartão'} via Mercado Pago\n\n` +
+    (obs ? `📝 *Obs:* ${obs}` : '')
+  );
+
+  // Redirect to Mercado Pago checkout page (replace with real preference URL in production)
+  const mpUrl = method === 'pix'
+    ? `https://www.mercadopago.com.br/cobrar?amount=${total.toFixed(2)}`
+    : `https://www.mercadopago.com.br/cobrar?amount=${total.toFixed(2)}`;
+
+  // Show success and open WhatsApp
+  document.getElementById('checkoutForm').classList.remove('show');
+  document.getElementById('successScreen').classList.add('show');
+
+  setTimeout(() => {
+    window.open(`https://wa.me/5586999999999?text=${msg}`, '_blank');
+  }, 1500);
+}
+
+function closeAndReset() {
+  cart = [];
+  updateCartBadge();
+  document.getElementById('cartView').style.display = 'block';
+  document.getElementById('checkoutForm').classList.remove('show');
+  document.getElementById('successScreen').classList.remove('show');
+  closeCart();
+  renderCartItems();
+}
+
+// Format CEP
+document.addEventListener('DOMContentLoaded', () => {
+  renderMenu('todos');
+  const cepInput = document.getElementById('clientCep');
+  if (cepInput) {
+    cepInput.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '');
+      if (v.length > 5) v = v.slice(0,5) + '-' + v.slice(5,8);
+      this.value = v;
+    });
+  }
+  const phoneInput = document.getElementById('clientPhone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '');
+      if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+      if (v.length > 10) v = v.slice(0,10) + '-' + v.slice(10,14);
+      this.value = v;
+    });
+  }
+});
+
+// Close modal on overlay click
+document.getElementById('cartModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCart();
+});
+</script>
+</body>
+</html>
